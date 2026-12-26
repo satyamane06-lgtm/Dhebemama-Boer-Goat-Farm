@@ -65,59 +65,31 @@ export default function InstagramSection() {
         </div>
 
         {/* Instagram Post Cards Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
+        <div className="instagram__grid">
           {instagramPosts.map((post) => (
             <a
               key={post.id}
               href={post.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="insta-card"
-              style={{
-                position: 'relative',
-                borderRadius: '16px',
-                overflow: 'hidden',
-                boxShadow: '0 10px 25px rgba(0,0,0,0.08)',
-                display: 'block',
-                textDecoration: 'none',
-                background: '#fff',
-                transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-              }}
+              className="instagram-card"
             >
-              <div style={{ height: '240px', position: 'relative', overflow: 'hidden' }}>
+              <div className="instagram-card__media">
                 <img
                   src={post.img}
                   alt={post.title}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   loading="lazy"
                 />
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '12px',
-                    right: '12px',
-                    background: 'rgba(0,0,0,0.65)',
-                    color: '#fff',
-                    padding: '4px 10px',
-                    borderRadius: '20px',
-                    fontSize: '0.75rem',
-                    fontWeight: '600',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                  }}
-                >
+                <div className="instagram-card__tag">
                   {post.type === 'reel' ? <Play size={12} fill="#fff" /> : <Instagram size={12} />}
                   {post.type.toUpperCase()}
                 </div>
               </div>
-              <div style={{ padding: '1.2rem', background: '#fff' }}>
-                <h4 style={{ fontSize: '0.95rem', color: '#1a330e', margin: '0 0 0.5rem', lineHeight: '1.4', fontWeight: '600' }}>
-                  {post.title}
-                </h4>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.85rem', color: '#666' }}>
+              <div className="instagram-card__body">
+                <h4 className="instagram-card__title">{post.title}</h4>
+                <div className="instagram-card__meta">
                   <span>❤️ {post.likes} Likes</span>
-                  <span style={{ color: '#bc1888', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <span className="instagram-card__link">
                     View Post <ExternalLink size={12} />
                   </span>
                 </div>

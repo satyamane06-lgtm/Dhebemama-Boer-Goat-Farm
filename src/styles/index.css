@@ -154,6 +154,10 @@ body {
   word-wrap: break-word;
 }
 
+#root {
+  overflow-x: clip;
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -256,9 +260,11 @@ button {
   font-weight: 600;
   border-radius: var(--radius-full);
   transition: all var(--transition-base);
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
   cursor: pointer;
   line-height: 1.4;
+  max-width: 100%;
 }
 
 .btn--primary {
@@ -478,6 +484,7 @@ button {
   z-index: 1000;
   transition: all var(--transition-base);
   background: transparent;
+  max-width: 100vw;
 }
 
 .navbar.scrolled {
@@ -494,6 +501,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
 .navbar__logo {
@@ -506,6 +515,8 @@ button {
   color: white;
   transition: color var(--transition-base);
   z-index: 1001;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .navbar.scrolled .navbar__logo {
@@ -527,6 +538,7 @@ button {
   display: flex;
   flex-direction: column;
   line-height: 1.2;
+  min-width: 0;
 }
 
 .navbar__logo-marathi {
@@ -534,6 +546,8 @@ button {
   font-weight: 800;
   color: white;
   letter-spacing: -0.3px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .navbar.scrolled .navbar__logo-marathi {
@@ -546,6 +560,8 @@ button {
   color: rgba(255,255,255,0.85);
   text-transform: uppercase;
   letter-spacing: 1px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .navbar.scrolled .navbar__logo-sub {
@@ -591,6 +607,8 @@ button {
   align-items: center;
   gap: var(--space-2);
   z-index: 1001;
+  flex-shrink: 0;
+  margin-left: auto;
 }
 
 .navbar__mobile-btn {
@@ -602,6 +620,7 @@ button {
   justify-content: center;
   color: white;
   transition: all var(--transition-fast);
+  flex-shrink: 0;
 }
 
 .navbar.scrolled .navbar__mobile-btn {
@@ -924,6 +943,8 @@ button {
   gap: var(--space-3);
   margin-bottom: var(--space-10);
   flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
 }
 
 .goat-stock__filter-btn {
@@ -1003,6 +1024,7 @@ button {
 
 .goat-card__body {
   padding: var(--space-5);
+  min-width: 0;
 }
 
 .goat-card__breed {
@@ -1013,6 +1035,7 @@ button {
   text-transform: uppercase;
   letter-spacing: 1px;
   margin-bottom: var(--space-1);
+  overflow-wrap: anywhere;
 }
 
 .goat-card__name {
@@ -1021,6 +1044,7 @@ button {
   font-weight: 700;
   color: var(--color-text);
   margin-bottom: var(--space-3);
+  overflow-wrap: anywhere;
 }
 
 .goat-card__details {
@@ -1081,7 +1105,7 @@ button {
 }
 
 .breed-card__image {
-  aspect-ratio: 4/3;
+  width: 100%;
   overflow: hidden;
 }
 
@@ -1770,4 +1794,221 @@ button {
     width: 42px;
     height: 42px;
   }
+}
+/* Featured goat */
+.featured-goat {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 0;
+  margin-bottom: 3rem;
+  background: linear-gradient(135deg, #1a330e 0%, #2d5317 50%, #3a6b1e 100%);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(26,51,14,0.25);
+}
+.featured-goat__media {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+}
+.featured-goat__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.featured-goat__badges {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.featured-goat__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+  max-width: 100%;
+}
+.featured-goat__badge--ig {
+  background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+  color: #fff;
+}
+.featured-goat__badge--star {
+  background: rgba(255,215,0,0.95);
+  color: #5c3a00;
+}
+.featured-goat__content {
+  padding: 2.5rem;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.featured-goat__eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #a8d977;
+  margin-bottom: 0.5rem;
+}
+.featured-goat__name {
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.featured-goat__breed {
+  font-size: 0.95rem;
+  color: #c5e8a0;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+.featured-goat__desc {
+  font-size: 1rem;
+  color: #d4eebb;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+.featured-goat__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.featured-goat__stat {
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #e0f0cc;
+  min-width: 0;
+}
+.featured-goat__stat-icon { color: #a8d977; flex-shrink: 0; margin-top: 2px; }
+.featured-goat__stat-text { min-width: 0; overflow-wrap: anywhere; }
+.featured-goat__stat-text strong { color: #fff; }
+.featured-goat__cta {
+  width: 100%;
+  max-width: 100%;
+  justify-content: center;
+  padding: 0.95rem 1.25rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.featured-goat__cta span { min-width: 0; overflow-wrap: anywhere; }
+
+.goat-card__cta { width: 100%; }
+
+@media (max-width: 900px) {
+  .featured-goat { grid-template-columns: 1fr; }
+  .featured-goat__media { min-height: 320px; }
+}
+@media (max-width: 640px) {
+  .featured-goat__content { padding: 1.25rem; }
+  .featured-goat__stats { grid-template-columns: 1fr; }
+  .featured-goat__media { min-height: 280px; }
+  .featured-goat__badges { position: static; padding: 12px 12px 0; background: linear-gradient(180deg, rgba(0,0,0,0.25), transparent); margin-bottom: -4px; }
+  .featured-goat__media { display: flex; flex-direction: column; }
+  .featured-goat__media img { min-height: 240px; flex: 1; }
+}
+/* Footer and floating fixes */
+.floating {
+  position: fixed;
+  bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+  right: calc(var(--space-4) + env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  z-index: 900;
+}
+.footer__col,
+.footer__brand,
+.contact__info,
+.contact__info-text {
+  min-width: 0;
+}
+.footer__col a,
+.footer__brand p,
+.footer__brand h3,
+.contact__info-text p,
+.contact__info-text a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.instagram__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.instagram-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  display: block;
+  text-decoration: none;
+  background: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  min-width: 0;
+}
+.instagram-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,0,0,0.12); }
+.instagram-card__media { height: 240px; position: relative; overflow: hidden; }
+.instagram-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.instagram-card__tag { position:absolute; top:12px; right:12px; background: rgba(0,0,0,0.65); color:#fff; padding:4px 10px; border-radius:20px; font-size:0.75rem; font-weight:600; display:flex; align-items:center; gap:4px; }
+.instagram-card__body { padding: 1.2rem; background: #fff; }
+.instagram-card__title { font-size: 0.95rem; color: #1a330e; margin: 0 0 0.5rem; line-height: 1.4; font-weight: 600; overflow-wrap:anywhere; }
+.instagram-card__meta { display:flex; justify-content:space-between; align-items:center; gap: 10px; font-size:0.85rem; color:#666; flex-wrap:wrap; }
+.instagram-card__link { color:#bc1888; font-weight:600; display:inline-flex; align-items:center; gap:4px; }
+.instagram__btn { max-width: 100%; white-space: normal; text-align: center; }
+
+@media (max-width: 768px) {
+  .floating { right: calc(var(--space-3) + env(safe-area-inset-right, 0px)); bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px)); }
+  .floating__btn { width: 52px; height: 52px; }
+  .floating__btn-tooltip { display: none; }
+  .contact__buttons .btn { width: 100%; }
+  .instagram__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .container { padding: 0 14px; }
+  .navbar__inner { padding: 0 12px; gap: 8px; }
+  .navbar__logo { gap: 8px; }
+  .navbar__logo-img { width: 40px; height: 40px; }
+  .navbar__logo-marathi { font-size: 0.78rem; line-height: 1.15; }
+  .navbar__logo-sub { font-size: 0.58rem; letter-spacing: 0.5px; }
+  .navbar__mobile-actions { gap: 6px; }
+  .navbar__mobile-btn, .navbar__hamburger { width: 42px; height: 42px; }
+  .hero__title { font-size: 2rem; }
+  .section-header h2 { font-size: 1.7rem; }
+  .goat-card__details { grid-template-columns: 1fr; }
+  .goat-card__body { padding: 1rem; }
+  .footer__logo-wrap { align-items: flex-start; }
+}
+@media (max-width: 360px) {
+  .navbar__logo-marathi { font-size: 0.72rem; }
+  .navbar__logo-sub { display: none; }
+}
+@media (max-width: 768px) {
+  .footer { padding-bottom: 88px; }
+}
+/* Keep quick-contact buttons clear of the Netlify HUD badge when injected */
+body:has(iframe[data-nl-ready]) .floating {
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
 }

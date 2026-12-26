@@ -6,7 +6,7 @@
 export const galleryImages = [
   {
     id: 1,
-    src: `${import.meta.env.BASE_URL}images/boer-buck-field.jpg`,
+    src: `${import.meta.env.BASE_URL}images/goat-boer-buck.jpg`,
     alt: "Pure South African Boer Buck male standing proudly at Dhebe Mama Agro Pvt. Ltd. Farm",
     category: "Goats",
   },
@@ -18,7 +18,7 @@ export const galleryImages = [
   },
   {
     id: 3,
-    src: `${import.meta.env.BASE_URL}images/boer-kids-group.jpg`,
+    src: `${import.meta.env.BASE_URL}images/goat-boer-kids.jpg`,
     alt: "Playful purebred Boer goat kids group at Dhebe Mama Boer Goat Farm",
     category: "Goats",
   },
@@ -30,7 +30,7 @@ export const galleryImages = [
   },
   {
     id: 5,
-    src: `${import.meta.env.BASE_URL}images/boer-stud-buck.jpg`,
+    src: `${import.meta.env.BASE_URL}images/goat-boer.jpg`,
     alt: "Side view of muscular Boer buck showing prime body length and depth",
     category: "Available Stock",
   },
@@ -42,7 +42,7 @@ export const galleryImages = [
   },
   {
     id: 7,
-    src: `${import.meta.env.BASE_URL}images/boer-kids-group.jpg`,
+    src: `${import.meta.env.BASE_URL}images/goat-boer-kids.jpg`,
     alt: "Young Boer kids feeding and grazing at Dhebe Mama Farm Turchi",
     category: "Feeding",
   },
@@ -54,7 +54,7 @@ export const galleryImages = [
   },
   {
     id: 9,
-    src: `${import.meta.env.BASE_URL}images/boer-buck-field.jpg`,
+    src: `${import.meta.env.BASE_URL}images/goat-boer-buck.jpg`,
     alt: "Healthy Boer goat buck grazing outdoors in natural sunlight",
     category: "Farm",
   },
@@ -66,13 +66,13 @@ export const galleryImages = [
   },
   {
     id: 11,
-    src: `${import.meta.env.BASE_URL}images/boer-kids-group.jpg`,
+    src: `${import.meta.env.BASE_URL}images/goat-boer-kids.jpg`,
     alt: "Healthy active Boer kids at Dhebe Mama Boer Goat Farm Sangli",
     category: "Goats",
   },
   {
     id: 12,
-    src: `${import.meta.env.BASE_URL}images/boer-stud-buck.jpg`,
+    src: `${import.meta.env.BASE_URL}images/goat-boer.jpg`,
     alt: "Full view of Boer goat standing in farm open area",
     category: "Farm",
   },

@@ -2,7 +2,8 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import GoatStock from './components/GoatStock';
-
+import GoatBreeds from './components/GoatBreeds';
+import FarmFeatures from './components/FarmFeatures';
 import WhyChooseUs from './components/WhyChooseUs';
 import Gallery from './components/Gallery';
 import CustomerEnquiry from './components/CustomerEnquiry';
@@ -19,7 +20,8 @@ export default function App() {
         <Hero />
         <About />
         <GoatStock />
-
+        <GoatBreeds />
+        <FarmFeatures />
         <WhyChooseUs />
         <Gallery />
         <CustomerEnquiry />
