@@ -41,7 +41,13 @@ export default function GoatStock() {
         {featured && (
           <article className="featured-goat" aria-label="Featured champion breeder buck HANDSOME">
             <div className="featured-goat__media">
+              <div
+                className="featured-goat__backdrop"
+                style={{ backgroundImage: `url("${featured.image}")` }}
+                aria-hidden="true"
+              />
               <img
+                className="featured-goat__photo"
                 src={featured.image}
                 alt={`${featured.name} — Star Boer Breeder Buck at Dhebemama Goat Farm`}
                 loading="lazy"
@@ -51,10 +57,16 @@ export default function GoatStock() {
                   <Star size={13} fill="currentColor" aria-hidden="true" />
                   <span>Star Breeder</span>
                 </span>
-                <span className="featured-goat__badge featured-goat__badge--ig">
-                  <InstagramIcon size={13} />
+                <a
+                  href={BUSINESS.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="featured-goat__badge featured-goat__badge--ig"
+                  aria-label={`View HANDSOME on Instagram ${BUSINESS.instagramHandle}`}
+                >
+                  <InstagramIcon size={14} />
                   <span>{BUSINESS.instagramHandle}</span>
-                </span>
+                </a>
               </div>
             </div>
 
@@ -100,11 +112,13 @@ export default function GoatStock() {
         )}
 
         {/* Filter Buttons */}
-        <div className="goat-stock__filter">
+        <div className="goat-stock__filter" role="group" aria-label="Filter goats by availability">
           {['All', 'Available', 'Sold'].map((status) => (
             <button
               key={status}
+              type="button"
               className={`goat-stock__filter-btn ${filter === status ? 'active' : ''}`}
+              aria-pressed={filter === status}
               onClick={() => setFilter(status)}
             >
               {status}
@@ -113,6 +127,25 @@ export default function GoatStock() {
         </div>
 
         {/* Goat Cards Grid */}
+        {filteredGoats.length === 0 ? (
+          <div className="goat-stock__empty" role="status">
+            <p className="goat-stock__empty-title">No goats currently listed as {filter}</p>
+            <p className="goat-stock__empty-desc">
+              Contact us on WhatsApp for the latest available stock and upcoming sales.
+            </p>
+            <a
+              href={getWhatsAppLink(
+                `Hi! I'm interested in ${filter === 'Sold' ? 'recently sold / upcoming Boer goat stock' : 'available Boer goats'}. Please share current stock details.`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--whatsapp goat-stock__empty-cta"
+            >
+              <MessageCircle size={18} aria-hidden="true" />
+              <span>Ask for Current Stock on WhatsApp</span>
+            </a>
+          </div>
+        ) : (
         <div className="grid-3">
           {filteredGoats.map((goat) => (
             <div key={goat.id} className="goat-card">
@@ -171,6 +204,7 @@ export default function GoatStock() {
             </div>
           ))}
         </div>
+        )}
       </div>
     </section>
   );

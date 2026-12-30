@@ -16,8 +16,8 @@ export const BUSINESS = {
   email: "",
 
   // Social Media
-  instagram: "https://www.instagram.com/dhebe.mama__boer_goat_farm",
-  instagramHandle: "@dhebe.mama__boer_goat_farm",
+  instagram: "https://www.instagram.com/dhebemama__boer_goat_farm?hvrq=bXByMzBodjF1aWpx",
+  instagramHandle: "@dhebemama__boer_goat_farm",
   youtube: "https://www.youtube.com/@sidhiganeshboergoat9265",
   youtubeHandle: "@sidhiganeshboergoat9265",
 

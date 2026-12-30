@@ -61,7 +61,12 @@ export default function Gallery() {
               role="button"
               tabIndex={0}
               aria-label={`View ${img.alt}`}
-              onKeyDown={(e) => e.key === 'Enter' && openLightbox(index)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  openLightbox(index);
+                }
+              }}
             >
               <img src={img.src} alt={img.alt} loading="lazy" />
               <div className="gallery__item-overlay">

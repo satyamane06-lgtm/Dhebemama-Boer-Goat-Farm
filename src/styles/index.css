@@ -141,6 +141,10 @@ html {
   overflow-x: hidden;
 }
 
+section[id] {
+  scroll-margin-top: var(--navbar-height);
+}
+
 body {
   font-family: var(--font-body);
   font-size: var(--text-base);
@@ -265,6 +269,7 @@ button {
   cursor: pointer;
   line-height: 1.4;
   max-width: 100%;
+  min-height: 44px;
 }
 
 .btn--primary {
@@ -573,9 +578,14 @@ button {
   display: flex;
   align-items: center;
   gap: var(--space-1);
+  min-width: 0;
+  flex-shrink: 0;
 }
 
 .navbar__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: var(--space-2) var(--space-3);
   font-family: var(--font-heading);
   font-size: var(--text-sm);
@@ -583,6 +593,12 @@ button {
   color: rgba(255, 255, 255, 0.9);
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.navbar__link:focus-visible {
+  outline: 2px solid var(--green-300);
+  outline-offset: 2px;
 }
 
 .navbar.scrolled .navbar__link {
@@ -601,6 +617,17 @@ button {
 
 .navbar__cta {
   margin-left: var(--space-4);
+  flex-shrink: 0;
+}
+
+@media (min-width: 1121px) and (max-width: 1360px) {
+  .navbar__link { padding: var(--space-2) 9px; font-size: 0.84rem; }
+  .navbar__links { gap: 2px; }
+  .navbar__cta { margin-left: var(--space-2); }
+  .navbar__logo { gap: var(--space-2); }
+  .navbar__logo-img { width: 48px; height: 48px; }
+  .navbar__logo-marathi { font-size: 0.92rem; white-space: nowrap; }
+  .navbar__logo-sub { font-size: 0.64rem; letter-spacing: 0.6px; white-space: nowrap; }
 }
 
 .navbar__mobile-actions {
@@ -613,8 +640,8 @@ button {
 }
 
 .navbar__mobile-btn {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
@@ -644,11 +671,18 @@ button {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.navbar__hamburger:focus-visible,
+.navbar__mobile-btn:focus-visible {
+  outline: 2px solid var(--green-300);
+  outline-offset: 2px;
 }
 
 .navbar__hamburger span {
@@ -679,45 +713,73 @@ button {
 .navbar__mobile-menu {
   display: none;
   position: fixed;
-  top: 0;
+  top: var(--navbar-height);
   left: 0;
   width: 100%;
-  height: 100vh;
-  background: rgba(26, 58, 10, 0.97);
+  height: auto;
+  max-height: calc(100vh - var(--navbar-height));
+  max-height: calc(100dvh - var(--navbar-height));
+  padding: var(--space-4) var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+  background: rgba(26, 58, 10, 0.98);
   backdrop-filter: blur(20px);
   z-index: 999;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
+  justify-content: flex-start;
+  gap: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .navbar__mobile-menu.open {
   display: flex;
-  animation: fadeIn 0.3s ease;
+  animation: fadeIn 0.2s ease;
 }
 
-.navbar__mobile-menu a {
+.navbar:not(.scrolled):has(.navbar__mobile-menu.open) {
+  background: rgba(26, 58, 10, 0.98);
+}
+
+.navbar__mobile-menu > a {
   font-family: var(--font-heading);
-  font-size: var(--text-xl);
+  font-size: 1.05rem;
   font-weight: 600;
+  line-height: 1.3;
   color: white;
-  padding: var(--space-3) var(--space-6);
+  padding: 10px 20px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: var(--radius-md);
   transition: background var(--transition-fast);
+  max-width: 100%;
+  word-break: normal;
 }
 
-.navbar__mobile-menu a:hover {
-  background: rgba(255, 255, 255, 0.1);
+.navbar__mobile-menu > a:hover,
+.navbar__mobile-menu > a:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .navbar__mobile-menu-cta {
-  margin-top: var(--space-6);
+  margin-top: var(--space-3);
   display: flex;
-  gap: var(--space-4);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 360px;
 }
 
-@media (max-width: 1024px) {
+.navbar__mobile-menu-cta .btn {
+  font-size: 0.92rem;
+  padding: 10px 18px;
+  min-height: 46px;
+}
+
+@media (max-width: 1120px) {
   .navbar__links, .navbar__cta {
     display: none;
   }
@@ -873,6 +935,7 @@ button {
   overflow: hidden;
   box-shadow: var(--shadow-xl);
   position: relative;
+  aspect-ratio: 1;
 }
 
 .about__image img {
@@ -950,6 +1013,7 @@ button {
 
 .goat-stock__filter-btn {
   padding: var(--space-2) var(--space-5);
+  min-height: 44px;
   font-family: var(--font-heading);
   font-size: var(--text-sm);
   font-weight: 500;
@@ -957,6 +1021,30 @@ button {
   border: 2px solid var(--neutral-200);
   border-radius: var(--radius-full);
   transition: all var(--transition-fast);
+}
+
+.goat-stock__empty {
+  text-align: center;
+  background: var(--cream);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-lg);
+  padding: var(--space-10) var(--space-6);
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.goat-stock__empty-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--green-900);
+  margin-bottom: var(--space-2);
+}
+
+.goat-stock__empty-desc {
+  color: var(--color-text-light);
+  font-size: var(--text-base);
+  margin-bottom: var(--space-6);
 }
 
 .goat-stock__filter-btn:hover {
@@ -1201,6 +1289,10 @@ button {
 
 .gallery__tab {
   padding: var(--space-2) var(--space-4);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-heading);
   font-size: var(--text-sm);
   font-weight: 500;
@@ -1280,21 +1372,29 @@ button {
 .lightbox {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   z-index: 2000;
   background: rgba(0, 0, 0, 0.92);
-  display: flex;
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr) 68px;
+  grid-template-rows: 68px minmax(0, 1fr) auto 44px;
   align-items: center;
-  justify-content: center;
-  animation: fadeIn 0.3s ease;
+  justify-items: center;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  animation: fadeIn 0.25s ease;
 }
 
 .lightbox__close {
-  position: absolute;
-  top: var(--space-6);
-  right: var(--space-6);
+  position: static;
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: center;
   width: 48px;
   height: 48px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1307,23 +1407,28 @@ button {
 }
 
 .lightbox__close:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .lightbox__image {
-  max-width: 90vw;
-  max-height: 85vh;
+  grid-column: 2;
+  grid-row: 2;
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
   object-fit: contain;
   border-radius: var(--radius-md);
 }
 
 .lightbox__nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 52px;
-  height: 52px;
-  background: rgba(255, 255, 255, 0.1);
+  position: static;
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.12);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1335,21 +1440,45 @@ button {
 }
 
 .lightbox__nav:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.22);
 }
 
-.lightbox__nav--prev { left: var(--space-6); }
-.lightbox__nav--next { right: var(--space-6); }
+.lightbox__nav--prev { grid-column: 1; grid-row: 2; }
+.lightbox__nav--next { grid-column: 3; grid-row: 2; }
 
 .lightbox__caption {
-  position: absolute;
-  bottom: var(--space-8);
-  left: 50%;
-  transform: translateX(-50%);
-  color: rgba(255, 255, 255, 0.8);
+  grid-column: 1 / -1;
+  grid-row: 3;
+  color: rgba(255, 255, 255, 0.86);
   font-size: var(--text-sm);
+  line-height: 1.4;
   text-align: center;
-  max-width: 600px;
+  max-width: min(600px, 92vw);
+  padding: var(--space-2) var(--space-4);
+}
+
+.lightbox__counter {
+  grid-column: 2;
+  grid-row: 4;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .lightbox {
+    grid-template-columns: 56px minmax(0, 1fr) 56px;
+    grid-template-rows: 60px minmax(0, 1fr) auto 56px;
+  }
+  .lightbox__image {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: calc(100vw - 16px);
+  }
+  .lightbox__nav--prev { grid-column: 1; grid-row: 4; }
+  .lightbox__nav--next { grid-column: 3; grid-row: 4; }
 }
 
 
@@ -1360,13 +1489,14 @@ button {
   text-align: center;
   position: relative;
   overflow: hidden;
+  overflow: clip;
 }
 
 .cta::before {
   content: '';
   position: absolute;
   top: -50%;
-  right: -20%;
+  right: 0;
   width: 400px;
   height: 400px;
   background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
@@ -1454,6 +1584,12 @@ button {
   line-height: 1.6;
 }
 
+.contact__info-text a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+
 .contact__info-text a:hover {
   color: var(--green-600);
 }
@@ -1516,19 +1652,82 @@ button {
   line-height: 1.7;
 }
 
+.instagram h2.instagram__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 4.2vw, 2rem);
+  line-height: 1.32;
+  color: #1a330e;
+  margin-bottom: 0.5rem;
+}
+
+.instagram__handle {
+  white-space: nowrap;
+}
+
+.instagram p.instagram__subtitle {
+  font-size: clamp(0.95rem, 2.6vw, 1.1rem);
+  color: #4a5d40;
+  max-width: 650px;
+  margin: 0 auto 1.5rem;
+}
+
+.instagram__stats {
+  display: flex;
+  gap: 0.65rem 1rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.instagram__stat-pill {
+  background: #eef6ea;
+  color: #2d5317;
+  padding: 0.45rem 0.95rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  max-width: 100%;
+}
+
 .instagram__btn {
-  background: linear-gradient(135deg, #833AB4, #FD1D1D, #F77737);
-  color: white;
-  padding: var(--space-3) var(--space-8);
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  color: #fff;
+  padding: 0.9rem clamp(1rem, 4vw, 2rem);
   border-radius: var(--radius-full);
   font-family: var(--font-heading);
-  font-size: var(--text-base);
+  font-size: clamp(0.92rem, 2.8vw, 1.05rem);
   font-weight: 600;
+  line-height: 1.4;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
   transition: all var(--transition-base);
-  box-shadow: 0 4px 14px rgba(131, 58, 180, 0.35);
+  box-shadow: 0 8px 20px rgba(220, 39, 67, 0.3);
+  text-decoration: none;
+}
+
+.instagram__btn svg {
+  flex-shrink: 0;
+}
+
+.instagram__btn-text {
+  min-width: 0;
+}
+
+.instagram__btn-handle {
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .instagram__btn {
+    padding: 0.85rem 0.85rem;
+    font-size: 0.88rem;
+    gap: 0.45rem;
+  }
 }
 
 .instagram__btn:hover {
@@ -1573,8 +1772,8 @@ button {
 }
 
 .footer__social a {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   background: rgba(255, 255, 255, 0.06);
   border-radius: var(--radius-md);
   display: flex;
@@ -1602,13 +1801,16 @@ button {
 .footer__col ul {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .footer__col a {
   font-size: var(--text-sm);
   color: var(--neutral-400);
   transition: color var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
 }
 
 .footer__col a:hover {
@@ -1720,7 +1922,7 @@ button {
 /* ---- FEATURED STAR BREEDER (HANDSOME) ---- */
 .featured-goat {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: stretch;
   margin-bottom: var(--space-12);
   background: var(--green-900);
@@ -1732,9 +1934,20 @@ button {
 
 .featured-goat__media {
   position: relative;
-  min-height: 620px;
-  background: var(--green-900);
+  min-height: 600px;
+  background: radial-gradient(circle at 50% 45%, #2d5016 0%, #1a3a0a 68%, #122906 100%);
   overflow: hidden;
+}
+
+.featured-goat__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #4a3b2d;
+  background-size: 135%;
+  background-position: 50% 62%;
+  filter: blur(24px) brightness(0.8) saturate(0.85);
+  pointer-events: none;
 }
 
 .featured-goat__media::before {
@@ -1742,18 +1955,19 @@ button {
   position: absolute;
   inset: 0 0 auto;
   height: 140px;
-  background: linear-gradient(180deg, rgba(10, 25, 5, 0.55), transparent);
-  z-index: 1;
+  background: linear-gradient(180deg, rgba(10, 25, 5, 0.5), transparent);
+  z-index: 2;
   pointer-events: none;
 }
 
 .featured-goat__media img {
   position: absolute;
   inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 22%;
+  object-fit: contain;
+  object-position: 50% 50%;
   display: block;
 }
 
@@ -1773,14 +1987,17 @@ button {
 .featured-goat__badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 7px 12px;
+  padding: 8px 13px;
+  min-height: 44px;
   border-radius: var(--radius-full);
   font-family: var(--font-heading);
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.25;
   white-space: nowrap;
+  word-break: normal;
   max-width: 100%;
   border: 1px solid rgba(255, 255, 255, 0.3);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
@@ -1792,8 +2009,8 @@ button {
 
 .featured-goat__badge span {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
+  text-overflow: clip;
   white-space: nowrap;
 }
 
@@ -1806,6 +2023,18 @@ button {
 .featured-goat__badge--ig {
   background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
   color: #fff;
+}
+
+a.featured-goat__badge--ig {
+  transition: filter var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+a.featured-goat__badge--ig:hover,
+a.featured-goat__badge--ig:focus-visible {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transform: translateY(-1px);
+  outline: none;
 }
 
 .featured-goat__content {
@@ -1961,11 +2190,15 @@ button {
     display: none;
   }
   .featured-goat__media img {
-    position: static;
+    position: relative;
+    inset: auto;
+    width: 100%;
     height: auto;
     aspect-ratio: 4 / 5;
-    max-height: 540px;
-    object-position: 50% 20%;
+    max-height: 560px;
+    object-fit: contain;
+    object-position: 50% 50%;
+    background: transparent;
   }
   .featured-goat__badges {
     position: static;
@@ -1983,7 +2216,7 @@ button {
   .featured-goat__content { padding: 1.35rem 1.15rem; }
   .featured-goat__stats { grid-template-columns: 1fr; }
   .featured-goat__badges { padding: 10px 12px; gap: 8px; }
-  .featured-goat__badge { font-size: 0.72rem; padding: 6px 10px; }
+  .featured-goat__badge { font-size: 0.72rem; padding: 8px 11px; }
   .featured-goat__cta { font-size: 0.9rem; padding: 0.85rem 1rem; }
 }
 /* Footer and floating fixes */
@@ -2044,7 +2277,7 @@ button {
   .contact__buttons .btn { width: 100%; }
   .instagram__grid { grid-template-columns: 1fr; }
 }
-@media (max-width: 1024px) {
+@media (max-width: 1120px) {
   .navbar__logo-img { width: 48px; height: 48px; }
   .navbar__logo-marathi { font-size: 0.92rem; }
   .navbar__logo-sub { font-size: 0.62rem; }
@@ -2053,12 +2286,12 @@ button {
 @media (max-width: 420px) {
   .container { padding: 0 14px; }
   .navbar__inner { padding: 0 12px; gap: 8px; }
-  .navbar__logo { gap: 8px; }
+  .navbar__logo { gap: 8px; flex: 0 1 auto; }
   .navbar__logo-img { width: 44px; height: 44px; padding: 2px; }
-  .navbar__logo-marathi { font-size: 0.78rem; line-height: 1.15; }
-  .navbar__logo-sub { font-size: 0.58rem; letter-spacing: 0.5px; }
+  .navbar__logo-marathi { font-size: 0.8rem; line-height: 1.15; white-space: nowrap; }
+  .navbar__logo-sub { font-size: 0.6rem; letter-spacing: 0.4px; white-space: nowrap; }
   .navbar__mobile-actions { gap: 6px; }
-  .navbar__mobile-btn, .navbar__hamburger { width: 40px; height: 40px; }
+  .navbar__mobile-btn, .navbar__hamburger { width: 44px; height: 44px; }
   .hero__title { font-size: 2rem; }
   .section-header h2 { font-size: 1.7rem; }
   .goat-card__details { grid-template-columns: 1fr; }
@@ -2066,14 +2299,31 @@ button {
   .footer__logo-wrap { align-items: flex-start; }
 }
 
+@media (max-width: 380px) {
+  /* Keep header uncrowded on small phones; WhatsApp remains in menu, hero and floating buttons */
+  .navbar__mobile-btn--wa { display: none; }
+}
+
 @media (max-width: 360px) {
   .navbar__logo-img { width: 40px; height: 40px; }
-  .navbar__logo-marathi { font-size: 0.72rem; }
-  .navbar__logo-sub { display: none; }
-  .navbar__mobile-btn, .navbar__hamburger { width: 38px; height: 38px; }
+  .navbar__logo-marathi { font-size: 0.78rem; }
+  .navbar__logo-sub { font-size: 0.54rem; letter-spacing: 0.2px; }
+  .navbar__mobile-btn, .navbar__hamburger { width: 44px; height: 44px; }
 }
 @media (max-width: 768px) {
   .footer { padding-bottom: 88px; }
+}
+.instagram-card__media--full {
+  background: radial-gradient(circle at 50% 40%, #efe8dc 0%, #d8cebf 100%);
+}
+.instagram-card__media--full img {
+  object-fit: contain;
+  object-position: 50% 50%;
+}
+
+/* Reserve bottom space below footer content so fixed floating buttons never cover it */
+.footer {
+  padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px));
 }
 /* Keep quick-contact buttons clear of the Netlify HUD badge when injected */
 body:has(iframe[data-nl-ready]) .floating {

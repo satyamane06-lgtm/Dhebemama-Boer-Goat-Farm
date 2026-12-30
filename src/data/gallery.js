@@ -1,6 +1,6 @@
 // ============================================
 // GALLERY DATA - EXCLUSIVE BOER GOAT ANIMAL PHOTOS
-// Dhebemama Boer Goat Farm (@dhebemamaboergoat)
+// Dhebemama Boer Goat Farm (@dhebemama__boer_goat_farm)
 // ============================================
 
 export const galleryImages = [

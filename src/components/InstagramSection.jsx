@@ -8,7 +8,7 @@ export default function InstagramSection() {
       id: 1,
       type: 'post',
       title: '😎 HANDSOME — Our Star Boer Breeder Buck',
-      url: 'https://www.instagram.com/dhebe.mama__boer_goat_farm/',
+      url: BUSINESS.instagram,
       img: `${import.meta.env.BASE_URL}images/handsome-boer-real.jpg`,
       likes: '2.4K+',
     },
@@ -16,7 +16,7 @@ export default function InstagramSection() {
       id: 2,
       type: 'reel',
       title: 'Heavy Weight Breeding Male Buck',
-      url: 'https://www.instagram.com/dhebe.mama__boer_goat_farm/',
+      url: BUSINESS.instagram,
       img: `${import.meta.env.BASE_URL}images/goat-boer.jpg`,
       likes: '5.1K+',
     },
@@ -24,7 +24,7 @@ export default function InstagramSection() {
       id: 3,
       type: 'reel',
       title: 'Purebred Boer Female Doe Stock',
-      url: 'https://www.instagram.com/dhebe.mama__boer_goat_farm/',
+      url: BUSINESS.instagram,
       img: `${import.meta.env.BASE_URL}images/goat-boer-doe.jpg`,
       likes: '3.8K+',
     },
@@ -32,7 +32,7 @@ export default function InstagramSection() {
       id: 4,
       type: 'reel',
       title: 'Healthy Boer Goat Kids Group Update',
-      url: 'https://www.instagram.com/dhebe.mama__boer_goat_farm/',
+      url: BUSINESS.instagram,
       img: `${import.meta.env.BASE_URL}images/goat-boer-kids.jpg`,
       likes: '4.2K+',
     },
@@ -45,20 +45,20 @@ export default function InstagramSection() {
           <div className="instagram__icon" style={{ margin: '0 auto 1rem', display: 'inline-flex', padding: '1rem', background: 'linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)', borderRadius: '50%', color: '#fff' }}>
             <Instagram size={36} />
           </div>
-          <h2 style={{ fontSize: '2rem', color: '#1a330e', marginBottom: '0.5rem' }}>
-            Follow @dhebe.mama__boer_goat_farm on Instagram
+          <h2 className="instagram__title">
+            Follow <span className="instagram__handle">{BUSINESS.instagramHandle}</span> on Instagram
           </h2>
-          <p style={{ fontSize: '1.1rem', color: '#4a5d40', maxWidth: '650px', margin: '0 auto 1.5rem' }}>
+          <p className="instagram__subtitle">
             Watch daily farm videos, Boer goat stock updates, breeding tips, and live video tours directly from our Instagram feed of <strong>21,000+ followers</strong>!
           </p>
-          <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
-            <span style={{ background: '#eef6ea', color: '#2d5317', padding: '0.4rem 1rem', borderRadius: '50px', fontWeight: '600', fontSize: '0.95rem' }}>
+          <div className="instagram__stats">
+            <span className="instagram__stat-pill">
               📸 290+ Photos & Reels
             </span>
-            <span style={{ background: '#eef6ea', color: '#2d5317', padding: '0.4rem 1rem', borderRadius: '50px', fontWeight: '600', fontSize: '0.95rem' }}>
+            <span className="instagram__stat-pill">
               👥 21.1K+ Followers
             </span>
-            <span style={{ background: '#eef6ea', color: '#2d5317', padding: '0.4rem 1rem', borderRadius: '50px', fontWeight: '600', fontSize: '0.95rem' }}>
+            <span className="instagram__stat-pill">
               🐐 100% Pure Boer Breed
             </span>
           </div>
@@ -74,7 +74,7 @@ export default function InstagramSection() {
               rel="noopener noreferrer"
               className="instagram-card"
             >
-              <div className="instagram-card__media">
+              <div className={`instagram-card__media${post.id === 1 ? ' instagram-card__media--full' : ''}`}>
                 <img
                   src={post.img}
                   alt={post.title}
@@ -104,22 +104,12 @@ export default function InstagramSection() {
             target="_blank"
             rel="noopener noreferrer"
             className="instagram__btn"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.6rem',
-              padding: '0.9rem 2rem',
-              borderRadius: '50px',
-              fontSize: '1.05rem',
-              fontWeight: '600',
-              color: '#fff',
-              background: 'linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)',
-              boxShadow: '0 8px 20px rgba(220,39,67,0.3)',
-              textDecoration: 'none',
-            }}
           >
-            <Instagram size={20} />
-            Visit Official Instagram Profile (@dhebe.mama__boer_goat_farm)
+            <Instagram size={20} aria-hidden="true" />
+            <span className="instagram__btn-text">
+              Visit Official Instagram Profile{' '}
+              <span className="instagram__btn-handle">({BUSINESS.instagramHandle})</span>
+            </span>
           </a>
         </div>
       </div>

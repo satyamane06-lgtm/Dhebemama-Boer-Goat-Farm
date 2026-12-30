@@ -74,7 +74,7 @@ export default function Footer() {
             <h4>Quick Links</h4>
             <ul>
               {quickLinks.map((link) => (
-                <li key={link.href}>
+                <li key={link.label}>
                   <a href={link.href}>{link.label}</a>
                 </li>
               ))}

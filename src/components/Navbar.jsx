@@ -28,13 +28,29 @@ export default function Navbar() {
     return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
 
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    const handleResize = () => {
+      if (window.innerWidth > 1120) setMobileOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [mobileOpen]);
+
   const handleNavClick = () => setMobileOpen(false);
 
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} role="navigation" aria-label="Main navigation">
       <div className="navbar__inner">
         {/* Logo */}
-        <a href="#home" className="navbar__logo" aria-label={BUSINESS.name}>
+        <a href="#home" className="navbar__logo" aria-label={BUSINESS.name} onClick={handleNavClick}>
           <img
             src={BUSINESS.logoImage}
             alt={`${BUSINESS.nameMarathi} – ${BUSINESS.subtitle} logo`}
@@ -49,7 +65,7 @@ export default function Navbar() {
         {/* Desktop Links */}
         <div className="navbar__links">
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="navbar__link">
+            <a key={link.label} href={link.href} className="navbar__link">
               {link.label}
             </a>
           ))}
@@ -88,9 +104,11 @@ export default function Navbar() {
             <Phone size={18} />
           </a>
           <button
+            type="button"
             className={`navbar__hamburger ${mobileOpen ? 'active' : ''}`}
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
+            aria-controls="mobile-menu"
             aria-expanded={mobileOpen}
           >
             <span></span>
@@ -101,9 +119,9 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Menu */}
-      <div className={`navbar__mobile-menu ${mobileOpen ? 'open' : ''}`}>
+      <div id="mobile-menu" className={`navbar__mobile-menu ${mobileOpen ? 'open' : ''}`}>
         {navLinks.map((link) => (
-          <a key={link.href} href={link.href} onClick={handleNavClick}>
+          <a key={link.label} href={link.href} onClick={handleNavClick}>
             {link.label}
           </a>
         ))}
