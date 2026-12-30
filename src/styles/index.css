@@ -2310,9 +2310,6 @@ a.featured-goat__badge--ig:focus-visible {
   .navbar__logo-sub { font-size: 0.54rem; letter-spacing: 0.2px; }
   .navbar__mobile-btn, .navbar__hamburger { width: 44px; height: 44px; }
 }
-@media (max-width: 768px) {
-  .footer { padding-bottom: 88px; }
-}
 .instagram-card__media--full {
   background: radial-gradient(circle at 50% 40%, #efe8dc 0%, #d8cebf 100%);
 }
@@ -2323,9 +2320,13 @@ a.featured-goat__badge--ig:focus-visible {
 
 /* Reserve bottom space below footer content so fixed floating buttons never cover it */
 .footer {
-  padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(184px + env(safe-area-inset-bottom, 0px));
 }
 /* Keep quick-contact buttons clear of the Netlify HUD badge when injected */
 body:has(iframe[data-nl-ready]) .floating {
   bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+}
+/* When Netlify's HUD raises floating buttons, reserve matching footer clearance */
+body:has(iframe[data-nl-ready]) .footer {
+  padding-bottom: calc(232px + env(safe-area-inset-bottom, 0px));
 }
