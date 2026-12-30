@@ -10,6 +10,17 @@ export default function GoatStock() {
   const featured = goats.find((g) => g.featured);
   const rest = goats.filter((g) => !g.featured);
 
+  // Split the breeder buck's display name so "HANDSOME" is the main focus
+  // while keeping the "(Star Breeder Buck)" designation intact.
+  const featuredTitle = featured
+    ? (() => {
+        const match = featured.name.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+        return match
+          ? { main: match[1].trim(), designation: `(${match[2].trim()})` }
+          : { main: featured.name, designation: '' };
+      })()
+    : { main: '', designation: '' };
+
   const filteredGoats = filter === 'All'
     ? rest
     : rest.filter((g) => g.status === filter);
@@ -28,7 +39,7 @@ export default function GoatStock() {
 
         {/* ⭐ FEATURED STAR BREEDER — HANDSOME */}
         {featured && (
-          <div className="featured-goat">
+          <article className="featured-goat" aria-label="Featured champion breeder buck HANDSOME">
             <div className="featured-goat__media">
               <img
                 src={featured.image}
@@ -36,34 +47,38 @@ export default function GoatStock() {
                 loading="lazy"
               />
               <div className="featured-goat__badges">
-                <span className="featured-goat__badge featured-goat__badge--ig">
-                  <InstagramIcon size={12} />
-                  <span>@dhebe.mama__boer_goat_farm</span>
-                </span>
                 <span className="featured-goat__badge featured-goat__badge--star">
-                  <Star size={12} fill="currentColor" />
+                  <Star size={13} fill="currentColor" aria-hidden="true" />
                   <span>Star Breeder</span>
+                </span>
+                <span className="featured-goat__badge featured-goat__badge--ig">
+                  <InstagramIcon size={13} />
+                  <span>{BUSINESS.instagramHandle}</span>
                 </span>
               </div>
             </div>
 
             <div className="featured-goat__content">
               <p className="featured-goat__eyebrow">🏆 Champion Breeder Buck</p>
-              <h3 className="featured-goat__name">{featured.name}</h3>
+              <h3 className="featured-goat__name">{featuredTitle.main}</h3>
+              {featuredTitle.designation && (
+                <p className="featured-goat__designation">{featuredTitle.designation}</p>
+              )}
               <p className="featured-goat__breed">{featured.breed}</p>
               <p className="featured-goat__desc">{featured.description}</p>
 
               <div className="featured-goat__stats">
                 {[
-                  { icon: <Calendar size={14} />, label: 'Age', val: featured.age },
-                  { icon: <Tag size={14} />, label: 'Gender', val: featured.gender },
-                  { icon: <Weight size={14} />, label: 'Weight', val: featured.weight },
-                  { icon: <Heart size={14} />, label: 'Health', val: featured.healthStatus },
+                  { icon: <Calendar size={16} />, label: 'Age', val: featured.age },
+                  { icon: <Tag size={16} />, label: 'Gender', val: featured.gender },
+                  { icon: <Weight size={16} />, label: 'Weight', val: featured.weight },
+                  { icon: <Heart size={16} />, label: 'Health', val: featured.healthStatus },
                 ].map(({ icon, label, val }) => (
                   <div key={label} className="featured-goat__stat">
-                    <span className="featured-goat__stat-icon">{icon}</span>
+                    <span className="featured-goat__stat-icon" aria-hidden="true">{icon}</span>
                     <span className="featured-goat__stat-text">
-                      <strong>{label}:</strong> {val}
+                      <span className="featured-goat__stat-label">{label}</span>
+                      <strong className="featured-goat__stat-value">{val}</strong>
                     </span>
                   </div>
                 ))}
@@ -77,11 +92,11 @@ export default function GoatStock() {
                 rel="noopener noreferrer"
                 className="btn btn--whatsapp featured-goat__cta"
               >
-                <MessageCircle size={18} />
+                <MessageCircle size={18} aria-hidden="true" />
                 <span>Enquire About HANDSOME on WhatsApp</span>
               </a>
             </div>
-          </div>
+          </article>
         )}
 
         {/* Filter Buttons */}

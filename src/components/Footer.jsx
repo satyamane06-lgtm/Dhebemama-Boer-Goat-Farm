@@ -7,7 +7,7 @@ const quickLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Our Goats', href: '#goats' },
-  { label: 'Breeds', href: '#breeds' },
+  { label: 'Breeds', href: '#goats' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -85,7 +85,7 @@ export default function Footer() {
           <div className="footer__col">
             <h4>Our Breeds</h4>
             <ul>
-              <li><a href="#breeds">Boer Goats</a></li>
+              <li><a href="#goats">Boer Goats</a></li>
             </ul>
           </div>
 

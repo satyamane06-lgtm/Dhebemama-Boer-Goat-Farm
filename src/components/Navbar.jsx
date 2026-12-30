@@ -6,7 +6,7 @@ const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About Us', href: '#about' },
   { label: 'Our Goats', href: '#goats' },
-  { label: 'Goat Breeds', href: '#breeds' },
+  { label: 'Goat Breeds', href: '#goats' },
   { label: 'Our Farm', href: '#farm' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Why Choose Us', href: '#why' },
